@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senja Spot — Warung Biru at Blue Hour</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="wrap">
+  <header id="hud">
+    <div id="brand">
+      <h1>Senja Spot</h1>
+      <p id="level-name">Level 1</p>
+    </div>
+    <div id="remaining" title="Differences still hiding"><strong>7</strong> left</div>
+    <div id="clock">
+      <div id="timer">2:30</div>
+      <div id="timer-bar"><div id="timer-bar-fill"></div></div>
+    </div>
+    <div id="score-box">
+      <div id="score">Score 0</div>
+      <div id="combo"></div>
+    </div>
+    <nav id="controls">
+      <span id="level-pills">
+        <button class="level-pill" type="button">1</button>
+        <button class="level-pill" type="button">2</button>
+        <button class="level-pill" type="button">3</button>
+      </span>
+      <button id="hint-btn" type="button">Hint (3)</button>
+      <button id="pause-btn" type="button">Pause</button>
+      <button id="restart-btn" type="button">Restart</button>
+      <button id="sound-btn" type="button">Sound on</button>
+      <button id="next-btn" type="button" hidden>Next Level →</button>
+    </nav>
+  </header>
+
+  <section id="stage-box">
+    <canvas id="stage" width="1280" height="566"></canvas>
+    <div id="title-card">
+      <h2>Senja Spot</h2>
+      <p class="tagline">Two pictures. A handful of quiet changes. One ticking dusk.</p>
+      <p id="brief"></p>
+      <ul>
+        <li>Click a difference on <em>either</em> picture to mark it.</li>
+        <li>A wrong click costs 5 seconds. Streaks build your combo.</li>
+        <li>Hold <kbd>Z</kbd> or right-mouse for the magnifier loupe.</li>
+        <li><kbd>H</kbd> hint · <kbd>P</kbd> pause · arrows + <kbd>Enter</kbd> play by keyboard.</li>
+      </ul>
+      <button id="play-btn" type="button">Start hunting</button>
+    </div>
+  </section>
+
+  <footer id="foot">
+    <span>Find every change before the light runs out.</span>
+    <span class="keys">Click to mark · <kbd>Z</kbd> loupe · <kbd>H</kbd> hint · <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute</span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
