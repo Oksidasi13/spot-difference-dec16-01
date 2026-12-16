@@ -145,6 +145,31 @@ button:disabled { opacity: 0.42; cursor: default; }
   height: auto;
   border-radius: 16px;
   cursor: crosshair;
+  /* Taps/drags on the panels are guesses, not page scroll or pinch-zoom. */
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+button:focus-visible {
+  outline: 3px solid #ffd94e;
+  outline-offset: 2px;
+}
+
+/* Narrow screens: let the HUD wrap instead of overflowing sideways. */
+@media (max-width: 860px) {
+  #hud { flex-wrap: wrap; gap: 8px 12px; }
+  #brand h1 { font-size: 24px; }
+  #timer { font-size: 24px; }
+  #remaining { font-size: 16px; padding: 5px 14px; }
+  #remaining strong { font-size: 22px; }
+  #controls { margin-left: 0; flex-wrap: wrap; }
+  #title-card { padding: 18px 20px 22px; }
+  #title-card h2 { font-size: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button, #timer-bar-fill { transition: none; }
 }
 
 #title-card {

@@ -16,10 +16,20 @@ export class Input {
     };
     canvas.addEventListener('pointermove', (e) => this.onMove(e));
     canvas.addEventListener('pointerdown', (e) => this.onDown(e));
+    // Releasing the right button outside the canvas (or a touch being
+    // cancelled by the OS) used to leave the loupe stuck on; always clear it.
+    const dropLoupe = () => { if (!this.zHeld) this.pointer.loupe = false; };
+    canvas.addEventListener('pointerup', dropLoupe);
+    canvas.addEventListener('pointercancel', dropLoupe);
+    canvas.addEventListener('pointerleave', dropLoupe);
+    window.addEventListener('blur', () => { this.zHeld = false; dropLoupe(); });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     window.addEventListener('keydown', (e) => this.onKey(e));
     window.addEventListener('keyup', (e) => {
-      if (e.key.toLowerCase() === 'z') this.pointer.loupe = false;
+      if (e.key.toLowerCase() === 'z') {
+        this.zHeld = false;
+        this.pointer.loupe = false;
+      }
     });
   }
 
@@ -62,6 +72,9 @@ export class Input {
 
   onKey(e) {
     const key = e.key.toLowerCase();
+    // Holding an action key must not spam it (e.g. H would burn every hint);
+    // only arrow keys may auto-repeat, to keep the reticle gliding.
+    if (e.repeat && !key.startsWith('arrow')) return;
     const game = this.game;
     const step = e.shiftKey ? 26 : 11;
     const cur = this.pointer.inside;
@@ -92,7 +105,7 @@ export class Input {
     else if (key === 'm') this.hooks.onAction('mute');
     else if (key === 'r') this.hooks.onAction('restart');
     else if (key === 'n') this.hooks.onAction('next');
-    else if (key === 'z') this.pointer.loupe = true;
+    else if (key === 'z') { this.zHeld = true; this.pointer.loupe = true; }
     else if (['1', '2', '3'].includes(key)) this.hooks.onAction(`level${key}`);
   }
 }
